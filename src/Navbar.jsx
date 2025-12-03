@@ -8,15 +8,15 @@ const Navbar = () => {
         
         {/* Logo */}
         <h1 className="text-white text-2xl font-bold cursor-pointer">
-          Kashmir Trips
+          Search Trip
         </h1>
 
         {/* Menu */}
         <ul className="hidden md:flex items-center gap-10">
-          <li><a href="#" className="text-white hover:text-gray-300">Home</a></li>
-          <li><a href="#" className="text-white hover:text-gray-300">Destinations</a></li>
-          <li><a href="#" className="text-white hover:text-gray-300">Packages</a></li>
-          <li><a href="#" className="text-white hover:text-gray-300">Contact</a></li>
+          <li><a href="#home" className="text-white hover:text-gray-300 transition-colors">Home</a></li>
+          <li><a href="#destinations" className="text-white hover:text-gray-300 transition-colors">Destinations</a></li>
+          <li><a href="#packages" className="text-white hover:text-gray-300 transition-colors">Packages</a></li>
+          <li><a href="#contact" className="text-white hover:text-gray-300 transition-colors">Contact</a></li>
         </ul>
 
         {/* Login Button */}
