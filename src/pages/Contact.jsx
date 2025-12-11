@@ -1,6 +1,54 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('https://formspree.io/f/xdkogkvo', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _replyto: formData.email,
+          _subject: 'New Contact Form Submission - Search Trip'
+        })
+      });
+      
+      if (response.ok) {
+        setSubmitStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      setSubmitStatus('error');
+    }
+    
+    setIsSubmitting(false);
+    setTimeout(() => setSubmitStatus(''), 3000);
+  };
+
   return (
     <div className="py-20 min-h-screen bg-gray-900">
       <div className="max-w-4xl mx-auto px-4 py-16">
@@ -9,7 +57,7 @@ const Contact = () => {
           <p className="text-gray-300">Get in touch for your Kashmir adventure</p>
         </div>
         
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
           <div>
             <h2 className="text-2xl font-semibold mb-6 text-white">Get In Touch</h2>
             <div className="space-y-4">
@@ -36,12 +84,48 @@ const Contact = () => {
           </div>
           
           <div>
-            <form className="space-y-4">
-              <input type="text" placeholder="Your Name" className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400" />
-              <input type="email" placeholder="Your Email" className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400" />
-              <textarea placeholder="Your Message" rows="4" className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400"></textarea>
-              <button className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
-                Send Message
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              <input 
+                type="text" 
+                name="name"
+                placeholder="Your Name" 
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400" 
+              />
+              <input 
+                type="email" 
+                name="email"
+                placeholder="Your Email" 
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400" 
+              />
+              <textarea 
+                name="message"
+                placeholder="Your Message" 
+                rows="4" 
+                value={formData.message}
+                onChange={handleChange}
+                required
+                className="w-full p-3 border border-gray-600 rounded-lg bg-gray-800 text-white placeholder-gray-400"
+              ></textarea>
+              
+              {submitStatus === 'success' && (
+                <div className="text-green-400 text-sm">Message sent successfully!</div>
+              )}
+              {submitStatus === 'error' && (
+                <div className="text-red-400 text-sm">Failed to send message. Please try again.</div>
+              )}
+              
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>

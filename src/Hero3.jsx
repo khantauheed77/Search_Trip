@@ -2,14 +2,24 @@ import React from 'react'
 
 function Hero3() {
     return (
-        <div className="relative w-full min-h-screen mt-0 py-10" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2FzaG1pcnxlbnwwfHwwfHx8MA%3D%3D)', backgroundSize: 'cover', backgroundPosition: 'center'}}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-5">
+        <div className="relative w-full min-h-screen mt-0 py-20" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8a2FzaG1pcnxlbnwwfHwwfHx8MA%3D%3D)', backgroundSize: 'cover', backgroundPosition: 'center'}}>
+            <div className="absolute inset-0 bg-black/30"></div>
+            
+            <div className="relative z-10 text-center mb-16">
+                <h2 className="text-5xl font-bold text-white mb-4">
+                    Experience Kashmir
+                </h2>
+                <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-4"></div>
+                <p className="text-xl text-white/90 max-w-2xl mx-auto">Watch the beauty of Kashmir come alive</p>
+            </div>
+            
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 px-4 sm:px-8 lg:px-20">
             <video
                 src="https://media.istockphoto.com/id/2150565469/video/beautiful-colorful-flowers-tuliping-in-april-month.mp4?s=mp4-640x640-is&k=20&c=XntnCvvEvVaCebXNdtapfdnTGWI_3tUhwUWBtGnvDTA="
                  autoPlay 
                  loop 
                  muted
-                className="w-full rounded-xl shadow-lg"
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
 
             <video
@@ -17,7 +27,7 @@ function Hero3() {
                 autoPlay 
                 loop
                 muted
-                className="w-full rounded-xl shadow-lg"
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
 
             <video
@@ -25,7 +35,7 @@ function Hero3() {
                 autoPlay 
                 loop
                 muted
-                className="w-full rounded-xl shadow-lg"
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
 
             <video
@@ -33,7 +43,7 @@ function Hero3() {
                 autoPlay 
                 loop
                 muted
-                className="w-full rounded-xl shadow-lg "
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
 
              <video
@@ -41,7 +51,7 @@ function Hero3() {
                 autoPlay 
                 loop
                 muted
-                className="w-full rounded-xl shadow-lg "
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
 
             <video
@@ -49,7 +59,7 @@ function Hero3() {
                 autoPlay 
                 loop
                 muted
-                className="w-full rounded-xl shadow-lg "
+                className="w-full h-48 sm:h-56 lg:h-64 rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105 object-cover"
             ></video>
             </div>
         </div>
